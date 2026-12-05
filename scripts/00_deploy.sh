@@ -134,6 +134,16 @@ case "$choice" in
     echo ""
     echo "[배포] run=$RUN_ID"
 
+    STEP="필수 파일 확인"
+    # Google Search Console 소유권 인증 파일 — 지워지면 Search Console 인증이 풀리므로 배포 중단
+    # (https://agem.pknu.ac.kr/agem_homepage/googlefac57198c88a1a8a.html)
+    GSC_FILE="public/googlefac57198c88a1a8a.html"
+    if ! grep -qx "google-site-verification: googlefac57198c88a1a8a.html" "$GSC_FILE" 2>/dev/null; then
+      echo "  [중단] $GSC_FILE 이 없거나 내용이 바뀌었습니다. 복구 후 다시 배포하세요:"
+      echo "         git checkout -- $GSC_FILE"
+      exit 4
+    fi
+
     STEP="빌드 검증"
     echo "[1/6] 빌드 검증 중... (별도 폴더 $BUILD_DIR — 실행 중인 NAS 서버에 영향 없음)"
     rm -rf "$BUILD_DIR"
