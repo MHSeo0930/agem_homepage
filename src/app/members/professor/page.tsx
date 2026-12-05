@@ -133,6 +133,7 @@ const defaultProfessorData: ProfessorData = {
   ],
   links: [
     { name: "ORCID", url: "https://orcid.org/0000-0003-3910-4512" },
+    { name: "Scopus", url: "https://www.scopus.com/authid/detail.uri?authorId=57217609397" },
     { name: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXXXXX" },
     { name: "ResearchGate", url: "https://www.researchgate.net/profile/Min-Ho-Seo-2?ev=hdr_xprf" },
   ],

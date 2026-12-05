@@ -6,7 +6,10 @@ import Providers from "@/components/Providers";
 
 export const metadata: Metadata = {
   title: "Min Ho Seo | Nanoconvergence Engineering, PKNU",
-  description: "AI & Green Energy Material Lab. Associate Professor at Pukyong National University. Research on high-performance electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries.",
+  description:
+    "AI & Green Energy Material Lab., Pukyong National University. An experiment-driven group that integrates catalyst " +
+    "synthesis and electrochemical testing with DFT and machine learning in-house, developing " +
+    "electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries.",
 };
 
 export default function RootLayout({
