@@ -77,7 +77,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://scholar.google.com/citations?user=XXXXXXX"
+                  href="https://scholar.google.com/citations?user=CzcGMQUAAAAJ"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-indigo-600 hover:text-indigo-700"

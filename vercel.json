@@ -15,6 +15,14 @@
   ],
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "destination": "/agem_homepage/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/agem_homepage/sitemap.xml"
+    },
+    {
       "source": "/agem_homepage/api/uploads/:file",
       "destination": "/agem_homepage/uploads/:file"
     }

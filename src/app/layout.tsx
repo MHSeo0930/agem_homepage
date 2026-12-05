@@ -8,8 +8,9 @@ export const metadata: Metadata = {
   title: "Min Ho Seo | Nanoconvergence Engineering, PKNU",
   description:
     "AI & Green Energy Material Lab., Pukyong National University. An experiment-driven group that integrates catalyst " +
-    "synthesis and electrochemical testing with DFT and machine learning in-house, developing " +
-    "electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries.",
+    "synthesis and electrochemical testing with DFT and machine learning, developing " +
+    "electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries, " +
+    "and contributing computation and AI expertise to collaborative studies.",
 };
 
 export default function RootLayout({

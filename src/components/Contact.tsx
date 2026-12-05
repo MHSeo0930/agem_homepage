@@ -100,7 +100,7 @@ export default function Contact() {
     locationDetail: "Pukyong National University, Busan Campus\nEngineering Building 1 (E13), Room 1308",
     orcidLink: "https://orcid.org/0000-0003-3910-4512",
     scopusLink: "https://www.scopus.com/authid/detail.uri?authorId=57217609397",
-    googleScholarLink: "https://scholar.google.com/citations?user=XXXXXXX",
+    googleScholarLink: "https://scholar.google.com/citations?user=CzcGMQUAAAAJ",
     researchGateLink: "https://www.researchgate.net/profile/Min-Ho-Seo-2?ev=hdr_xprf",
   });
 
@@ -366,7 +366,7 @@ export default function Contact() {
                   Scopus Profile →
                 </a>
                 <a
-                  href={contactData?.googleScholarLink || "https://scholar.google.com/citations?user=XXXXXXX"}
+                  href={contactData?.googleScholarLink || "https://scholar.google.com/citations?user=CzcGMQUAAAAJ"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block text-sm text-blue-600 hover:text-blue-700 font-medium"

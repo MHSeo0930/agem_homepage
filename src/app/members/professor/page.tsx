@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useAuth } from "@/hooks/useAuth";
 import { getApiBase } from "@/lib/apiBase";
 import { normalizeUploadUrl } from "@/lib/uploadUrl";
@@ -48,6 +49,10 @@ interface ProfessorData {
   education: EducationItem[];
   career: CareerItem[];
   links: LinkItem[];
+  /** Scopus 저자 프로필 수치 (content.json 에서 갱신, 확인일 함께 표기) */
+  scopusMetrics?: { documents: number; citations: number; hIndex: number; asOf: string };
+  /** Google Scholar 수치 (content.json 에서 갱신) */
+  scholarMetrics?: { citations?: number; hIndex: number; i10Index?: number; asOf: string };
 }
 
 const defaultProfessorData: ProfessorData = {
@@ -134,7 +139,7 @@ const defaultProfessorData: ProfessorData = {
   links: [
     { name: "ORCID", url: "https://orcid.org/0000-0003-3910-4512" },
     { name: "Scopus", url: "https://www.scopus.com/authid/detail.uri?authorId=57217609397" },
-    { name: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXXXXX" },
+    { name: "Google Scholar", url: "https://scholar.google.com/citations?user=CzcGMQUAAAAJ" },
     { name: "ResearchGate", url: "https://www.researchgate.net/profile/Min-Ho-Seo-2?ev=hdr_xprf" },
   ],
 };
@@ -577,6 +582,51 @@ export default function ProfessorPage() {
                   />
                 ))}
               </div>
+              {(professorData.scholarMetrics || professorData.scopusMetrics) && (
+                <div className="mt-3 space-y-0.5 text-xs text-gray-500">
+                  {professorData.scholarMetrics && (
+                    <p>
+                      <a
+                        href="https://scholar.google.com/citations?user=CzcGMQUAAAAJ"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-indigo-600"
+                      >
+                        Google Scholar
+                      </a>{" "}
+                      (as of {professorData.scholarMetrics.asOf}):{" "}
+                      {professorData.scholarMetrics.citations != null &&
+                        `${professorData.scholarMetrics.citations.toLocaleString("en-US")} citations · `}
+                      h-index {professorData.scholarMetrics.hIndex}
+                      {professorData.scholarMetrics.i10Index != null &&
+                        ` · i10-index ${professorData.scholarMetrics.i10Index}`}
+                    </p>
+                  )}
+                  {professorData.scopusMetrics && (
+                    <p>
+                      <a
+                        href="https://www.scopus.com/authid/detail.uri?authorId=57217609397"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-indigo-600"
+                      >
+                        Scopus
+                      </a>{" "}
+                      (as of {professorData.scopusMetrics.asOf}):{" "}
+                      {professorData.scopusMetrics.documents.toLocaleString("en-US")} documents ·{" "}
+                      {professorData.scopusMetrics.citations.toLocaleString("en-US")} citations · h-index{" "}
+                      {professorData.scopusMetrics.hIndex}
+                    </p>
+                  )}
+                  <p>
+                    Some publications are not indexed in Scopus; see the{" "}
+                    <Link href="/achievements/journals" className="underline hover:text-indigo-600">
+                      full publication list
+                    </Link>
+                    .
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
