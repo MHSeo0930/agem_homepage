@@ -68,7 +68,7 @@
 ## 6. 링크 (Links) – 홈페이지 기본값
 
 - ORCID: https://orcid.org/0000-0003-3910-4512  
-- Google Scholar: (URL 코드에 XXXXXXX 있음 → 실제 주소로 교체 여부 확인)  
+- Google Scholar: https://scholar.google.com/citations?user=CzcGMQUAAAAJ (2026-12-05 자리표시 교체·배포 완료)  
 - ResearchGate: https://www.researchgate.net/profile/Min-Ho-Seo-2?ev=hdr_xprf  
 
 **체크:** CV에 적힌 ORCID / Scholar / ResearchGate 주소와 동일한지 확인.
