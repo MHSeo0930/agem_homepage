@@ -62,3 +62,7 @@ backup/
 .deploy.lock/
 .deploy.run
 .server.log
+# 월간 Scopus 지표 자동 갱신 (scripts/update-scopus-metrics.*)
+.metrics.log
+.metrics.pending
+/data/content.json.tmp-*

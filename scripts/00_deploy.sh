@@ -87,6 +87,8 @@ case "$choice" in
     SUCCESS=0
     RESULT=""
     OWN_LOCK=0
+    METRICS_APPLIED=0   # update-scopus-metrics.js --apply 로 content.json 을 바꿨는지
+    COMMITTED=0         # 이번 실행에서 커밋까지 됐는지 (그 뒤 실패는 원복하지 않고 다음 배포가 푸시)
 
     # --- 잠금 (죽은 프로세스가 남긴 잠금은 PID·명령 확인 후 회수) ---
     if [ "${DEPLOY_LOCK_HELD:-}" = "1" ]; then
@@ -119,6 +121,15 @@ case "$choice" in
         echo "  uploads 원본 복원함."
       fi
       rm -rf "$BUILD_DIR"
+      # 자동 지표 갱신 후 커밋 전에 실패했으면 잠금을 쥔 채로 content.json 원복 (CAS 확인은 스크립트가 함)
+      if [ "$METRICS_APPLIED" = "1" ]; then
+        if [ "$COMMITTED" = "1" ]; then
+          node scripts/update-scopus-metrics.js --committed || echo "  !! .metrics.pending 정리 실패 — 수동 확인 필요"
+        else
+          node scripts/update-scopus-metrics.js --rollback \
+            || echo "  !! 지표 원복 실패 — .metrics.pending 의 backup 경로로 data/content.json 을 수동 복구하세요"
+        fi
+      fi
       [ "$OWN_LOCK" = "1" ] && rm -rf "$LOCK_DIR"
       if [ "$rc" -eq 0 ] && [ "$SUCCESS" = "1" ]; then
         echo "[DEPLOY_DONE] run=$RUN_ID $RESULT"
@@ -142,6 +153,15 @@ case "$choice" in
       echo "  [중단] $GSC_FILE 이 없거나 내용이 바뀌었습니다. 복구 후 다시 배포하세요:"
       echo "         git checkout -- $GSC_FILE"
       exit 4
+    fi
+
+    # 월간 Scopus 지표 자동 갱신 (scripts/update-scopus-metrics.sh 가 DEPLOY_METRICS_INPUT 을 넘길 때만)
+    # 잠금 안에서 반영해야 다른 배포·편집과 경쟁하지 않는다. 고정 스크립트에 경로 인자만 전달.
+    if [ -n "${DEPLOY_METRICS_INPUT:-}" ]; then
+      STEP="지표 갱신"
+      echo "[0/6] Scopus 지표 반영..."
+      METRICS_APPLIED=1
+      DEPLOY_LOCK_OWNER=00_deploy.sh node scripts/update-scopus-metrics.js --apply "$DEPLOY_METRICS_INPUT"
     fi
 
     STEP="빌드 검증"
@@ -179,6 +199,7 @@ case "$choice" in
       exit 0
     fi
     git commit -m "$MSG"
+    COMMITTED=1
 
     STEP="원격 변경사항 반영(pull)"
     echo "[5/6] 원격 변경사항 반영 중 (pull --rebase)..."

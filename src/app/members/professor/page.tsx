@@ -53,6 +53,15 @@ interface ProfessorData {
   scopusMetrics?: { documents: number; citations: number; hIndex: number; asOf: string };
   /** Google Scholar 수치 (content.json 에서 갱신) */
   scholarMetrics?: { citations?: number; hIndex: number; i10Index?: number; asOf: string };
+  /** SciVal 수치 (content.json 에서 갱신) */
+  scivalMetrics?: {
+    fwciMean: number;
+    fwciMedian: number;
+    citationsPerPublication: number;
+    outputs?: number;
+    period?: string;
+    asOf: string;
+  };
 }
 
 const defaultProfessorData: ProfessorData = {
@@ -616,6 +625,14 @@ export default function ProfessorPage() {
                       {professorData.scopusMetrics.documents.toLocaleString("en-US")} documents ·{" "}
                       {professorData.scopusMetrics.citations.toLocaleString("en-US")} citations · h-index{" "}
                       {professorData.scopusMetrics.hIndex}
+                    </p>
+                  )}
+                  {professorData.scivalMetrics && (
+                    <p>
+                      SciVal (as of {professorData.scivalMetrics.asOf}): Field-Weighted Citation Impact{" "}
+                      {professorData.scivalMetrics.fwciMean.toFixed(2)} (median{" "}
+                      {professorData.scivalMetrics.fwciMedian.toFixed(2)}; world average = 1.00) ·{" "}
+                      {professorData.scivalMetrics.citationsPerPublication.toFixed(1)} citations per publication
                     </p>
                   )}
                   <p>

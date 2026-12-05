@@ -102,7 +102,14 @@ function buildProfileJsonLd(): string | null {
           `${Number(m.citations).toLocaleString("en-US")} citations, h-index ${m.hIndex}; ` +
           `some publications are not indexed in Scopus (see the full publication list).`
         : "";
-    const metricsText = scholarText + scopusText;
+    const s = p.scivalMetrics;
+    const scivalText =
+      s && Number.isFinite(s.fwciMean) && Number.isFinite(s.fwciMedian) && Number.isFinite(s.citationsPerPublication) && s.asOf
+        ? ` SciVal (as of ${s.asOf}): Field-Weighted Citation Impact ${Number(s.fwciMean).toFixed(2)} ` +
+          `(median ${Number(s.fwciMedian).toFixed(2)}; world average = 1.00), ` +
+          `${Number(s.citationsPerPublication).toFixed(1)} citations per publication.`
+        : "";
+    const metricsText = scholarText + scopusText + scivalText;
 
     const data = {
       "@context": "https://schema.org",
