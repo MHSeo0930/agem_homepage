@@ -23,6 +23,10 @@
       "destination": "/agem_homepage/sitemap.xml"
     },
     {
+      "source": "/llms.txt",
+      "destination": "/agem_homepage/llms.txt"
+    },
+    {
       "source": "/agem_homepage/api/uploads/:file",
       "destination": "/agem_homepage/uploads/:file"
     }

@@ -59,6 +59,11 @@ interface ProfessorData {
     fwciMedian: number;
     citationsPerPublication: number;
     outputs?: number;
+    citations?: number;
+    hIndex?: number;
+    top10CitationPct?: number;
+    top10JournalPct?: number;
+    intlCollabPct?: number;
     period?: string;
     asOf: string;
   };

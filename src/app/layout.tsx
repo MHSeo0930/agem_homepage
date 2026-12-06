@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     "synthesis and electrochemical testing with DFT and machine learning, developing " +
     "electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries, " +
     "and contributing computation and AI expertise to collaborative studies.",
+  // AI·크롤러용 상세 요약(지표·식별자) 위치 — 화면에는 보이지 않는 <link rel="alternate">
+  alternates: { types: { "text/plain": "https://agem.pknu.ac.kr/agem_homepage/llms.txt" } },
 };
 
 export default function RootLayout({

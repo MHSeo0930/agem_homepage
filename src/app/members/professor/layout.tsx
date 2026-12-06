@@ -9,16 +9,47 @@ const PROFILE_URL = "https://agem.pknu.ac.kr/agem_homepage/members/professor";
 // 공동교신 논문에서 계산 담당으로만 보여 "계산만 하는 그룹"으로 오인되지 않도록,
 // 실험 주도 + 계산·AI를 함께 수행하는 그룹이며, 공동연구에서는 계산·AI 파트너 역할도 함을 밝힌다
 // — 교수 본인 확인 사항(2026-12-05). 공동교신 저자 지위와 직접 연결하는 표현은 쓰지 않는다(reviewer).
-export const metadata: Metadata = {
-  title: "Min Ho Seo (서민호) | Pukyong National University",
-  description:
-    "Min Ho Seo, Associate Professor at Pukyong National University (Ph.D. in Materials Science and Engineering, GIST). " +
-    "He leads an experiment-driven group that performs catalyst synthesis, electrochemical testing, DFT calculations, and " +
-    "machine learning to develop electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries. " +
-    "The group also contributes computation and AI expertise to collaborative studies with partner research groups. " +
-    "Publication records and profiles: ORCID, Scopus, Google Scholar, and this site's publication list.",
-  alternates: { canonical: PROFILE_URL },
-};
+const BASE_DESCRIPTION =
+  "Min Ho Seo, Associate Professor at Pukyong National University (Ph.D. in Materials Science and Engineering, GIST). " +
+  "He leads an experiment-driven group that performs catalyst synthesis, electrochemical testing, DFT calculations, and " +
+  "machine learning to develop electrocatalysts and electrodes for fuel cells, water electrolysis, and metal-air batteries. " +
+  "The group also contributes computation and AI expertise to collaborative studies with partner research groups. " +
+  "Publication records and profiles: ORCID, Scopus, Google Scholar, and this site's publication list.";
+
+/** 빌드 시 content.json 지표로 요약 문장을 붙인다 (월간 Scopus 자동 갱신 때 함께 갱신). 값이 불완전하면 문장만 생략. */
+function impactSentence(): string {
+  try {
+    const raw = readBuildContent(["professor"]).professor;
+    const p: any = typeof raw === "string" ? JSON.parse(raw) : raw;
+    const g = p?.scholarMetrics, s = p?.scopusMetrics, v = p?.scivalMetrics;
+    const ok = (x: unknown) => typeof x === "number" && Number.isFinite(x);
+    const parts: string[] = [];
+    if (g && ok(g.hIndex) && ok(g.citations))
+      parts.push(`Google Scholar h-index ${g.hIndex} (${g.citations.toLocaleString("en-US")} citations, as of ${g.asOf})`);
+    if (s && ok(s.hIndex) && ok(s.citations))
+      parts.push(`Scopus h-index ${s.hIndex} (${s.citations.toLocaleString("en-US")} citations, as of ${s.asOf})`);
+    if (v && ok(v.fwciMean) && ok(v.top10CitationPct))
+      parts.push(
+        `Elsevier SciVal Field-Weighted Citation Impact ${v.fwciMean.toFixed(2)}, with ${v.top10CitationPct}% of outputs ` +
+          `in the top 10% citation percentiles (as of ${v.asOf})`
+      );
+    return parts.length ? ` Research impact: ${parts.join("; ")}.` : "";
+  } catch {
+    return "";
+  }
+}
+
+export function generateMetadata(): Metadata {
+  return {
+    title: "Min Ho Seo (서민호) | Pukyong National University",
+    description: BASE_DESCRIPTION + impactSentence(),
+    alternates: {
+      canonical: PROFILE_URL,
+      // 하위 alternates 는 루트 설정을 덮어쓰므로 llms.txt 링크를 다시 지정
+      types: { "text/plain": "https://agem.pknu.ac.kr/agem_homepage/llms.txt" },
+    },
+  };
+}
 
 // JSON-LD 설명은 화면에 공개된 범위(실험·양자화학·AI 통합 연구)로만 작성 — 구조화 데이터는 화면과 일치해야 함
 const PERSON_DESCRIPTION =

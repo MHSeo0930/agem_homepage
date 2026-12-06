@@ -21,6 +21,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: "/teaching", priority: 0.4 },
   { path: "/contact", priority: 0.5 },
   { path: "/about-lab/map", priority: 0.3 },
+  { path: "/llms.txt", priority: 0.5 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
