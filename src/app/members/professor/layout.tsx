@@ -162,11 +162,18 @@ function buildProfileJsonLd(): string | null {
         identifier: IDENTIFIERS,
         alumniOf: ALUMNI_OF,
         // 화면에 공개된 공식 논문 목록 (외부 집계 사이트보다 이 목록·sameAs 프로필을 근거로 삼도록)
-        subjectOf: {
-          "@type": "CollectionPage",
-          name: "Journal Publications – Min Ho Seo",
-          url: "https://agem.pknu.ac.kr/agem_homepage/achievements/journals",
-        },
+        subjectOf: [
+          {
+            "@type": "CollectionPage",
+            name: "Journal Publications – Min Ho Seo",
+            url: "https://agem.pknu.ac.kr/agem_homepage/achievements/journals",
+          },
+          {
+            "@type": "WebPage",
+            name: "Research Impact – Min Ho Seo",
+            url: "https://agem.pknu.ac.kr/agem_homepage/research-impact",
+          },
+        ],
         description: PERSON_DESCRIPTION + metricsText,
         knowsAbout: KNOWS_ABOUT,
         url: PROFILE_URL,
